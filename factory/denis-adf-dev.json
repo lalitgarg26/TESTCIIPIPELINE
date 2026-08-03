@@ -1,0 +1,15 @@
+{
+	"name": "denis-adf-dev",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "5dc46181-190f-43d0-96e9-c662ccdae415",
+		"tenantId": "1e552975-f214-453f-8808-8a110ec613ea"
+	}
+}
