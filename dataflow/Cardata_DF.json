@@ -15,13 +15,17 @@
 			"sinks": [
 				{
 					"dataset": {
-						"referenceName": "outputdatacar",
+						"referenceName": "outputtcarfinal",
 						"type": "DatasetReference"
 					},
 					"name": "sink1"
 				}
 			],
-			"transformations": [],
+			"transformations": [
+				{
+					"name": "Calexpectedprofit"
+				}
+			],
 			"scriptLines": [
 				"source(output(",
 				"          Car_Name as string,",
@@ -37,8 +41,20 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false) ~> source1",
-				"source1 sink(allowSchemaDrift: true,",
+				"source1 derive(Expected_profit = round((Selling_Price-Present_Price),2)) ~> Calexpectedprofit",
+				"Calexpectedprofit sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
+				"     input(",
+				"          Car_Name as string,",
+				"          Year as string,",
+				"          Selling_Price as string,",
+				"          Present_Price as string,",
+				"          Kms_Driven as string,",
+				"          Fuel_Type as string,",
+				"          Seller_Type as string,",
+				"          Transmission as string,",
+				"          Car_Owner as string",
+				"     ),",
 				"     filePattern:'Cardata_finalfile.csv',",
 				"     umask: 0022,",
 				"     preCommands: [],",
